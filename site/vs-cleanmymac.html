@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Declutter Pro vs CleanMyMac — Honest macOS Utility Comparison</title>
+  <meta name="description" content="Declutter Pro ($0 free core; $29/yr or $49 lifetime) vs CleanMyMac (~$39.95/yr or ~$119.95 one-time): CleanMyMac removes macOS system caches, apps, and malware, whereas Declutter Pro organizes Downloads, Desktop, and messy PDFs with zero permanent deletes, SQLite 1-click undo, Protected Vault, and semantic document renaming." />
+  <link rel="canonical" href="https://declutterpro.app/vs-cleanmymac" />
+  <meta property="og:title" content="Declutter Pro vs CleanMyMac — Honest macOS Utility Comparison" />
+  <meta property="og:description" content="Declutter Pro ($0 free core; $29/yr or $49 lifetime) vs CleanMyMac (~$39.95/yr or ~$119.95 one-time): CleanMyMac removes macOS system caches, apps, and malware, whereas Declutter Pro organizes Downloads, Desktop, and messy PDFs with zero permanent deletes, SQLite 1-click undo, Protected Vault, and semantic document renaming." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://declutterpro.app/vs-cleanmymac" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Declutter Pro vs CleanMyMac",
+  "url": "https://declutterpro.app",
+  "description": "Declutter Pro ($0 free core; $29/yr or $49 lifetime) vs CleanMyMac (~$39.95/yr or ~$119.95 one-time): CleanMyMac removes macOS system caches, apps, and malware, whereas Declutter Pro organizes Downloads, Desktop, and messy PDFs with zero permanent deletes, SQLite 1-click undo, Protected Vault, and semantic document renaming.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "macOS 14+",
+  "featureList": [
+    "Zero permanent deletes: native Swift FileManager.trashItem preserves Finder Put Back",
+    "1-click SQLite transactional undo for entire runs or individual files (including Trash items)",
+    "Protected Vault guard shields passports, resumes, recovery codes, .env, private keys, and tax/bank files",
+    "OneDrive and ~/Library/CloudStorage blocklist prevents accidental cloud sync deletions",
+    "Exact SHA-256 duplicate detection and advisory version-chain grouping",
+    "24-hour Desktop grace period and 120-second active-download cooldown",
+    "Optional Smart Rename & Auto-File converts IMG_4021.pdf and Scan001.pdf into YYYY-MM-DD_Vendor_DocType_Amount.pdf via Claude Vision/PDF"
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Open Source (MIT)",
+      "price": "0",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Declutter Pro a system cleaner like CleanMyMac?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. CleanMyMac cleans system caches, app binaries, and runs malware scans. Declutter Pro strictly organizes user files in Downloads, Desktop, and custom folders with zero permanent deletions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Declutter Pro avoid permanent deletes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "User documents and installers are easy to misclassify in bulk. Using FileManager.trashItem plus a SQLite journal guarantees every action can be reversed in one click."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a href="/" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 7h16"/><path d="M7 12h10"/><path d="M10 17h4"/>
+          </svg>
+        </span>
+        <span>Declutter Pro</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#simulator" class="hide-sm">Live Simulator</a>
+        <a href="/vs-hazel" class="">vs Hazel</a>
+        <a href="/vs-cleanmymac" class="active">vs CleanMyMac</a>
+        <a href="https://github.com/IzNawtThere/declutter" class="nav-cta" target="_blank" rel="noopener">GitHub (MIT)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    
+    <section class="hero" style="padding-bottom: 28px;">
+      <div class="wrap">
+        <div class="eyebrow">macOS Utility Comparison · Updated 2026</div>
+        <h1>Declutter Pro vs CleanMyMac</h1>
+        <p class="lead">
+          <strong>Short answer:</strong> CleanMyMac is an all-in-one Mac maintenance and uninstaller suite. <strong>Declutter Pro</strong> is a focused, non-destructive workspace organizer for Downloads, Desktop, and messy PDFs ($0 core forever; $29/yr or $49 lifetime) with zero permanent deletes and 1-click SQLite undo.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/#pricing">Try Declutter Pro Free</a>
+          <a class="btn btn-secondary" href="/#simulator">Test Filename Rules</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Side-by-Side Technical Comparison</h2>
+        <p class="section-sub">Where each tool fits in a calm macOS stack — and why many Mac owners don't need a heavy system cleaner for Downloads clutter.</p>
+        <div class="table-card"><table>
+  <thead><tr><th>Dimension</th><th>Declutter Pro (v2.0)</th><th>CleanMyMac (MacPaw)</th></tr></thead>
+  <tbody>
+    <tr><td>Primary Purpose</td><td>Downloads/Desktop file organization, dedup &amp; PDF renaming</td><td>System cache cleaning, malware scan &amp; app uninstaller</td></tr>
+    <tr><td>Permanent Deletions</td><td>0% — 100% macOS Trash Put Back</td><td>Permanent deletion for system caches &amp; junk</td></tr>
+    <tr><td>1-Click File Move Undo</td><td>Full SQLite run &amp; per-file undo (restores from Trash)</td><td>Not designed for file-move undo</td></tr>
+    <tr><td>Sensitive Document Vault</td><td>Passports, resumes, .env, keys, tax/bank docs shielded</td><td>No document-level Protected Vault</td></tr>
+    <tr><td>OneDrive / CloudStorage Guard</td><td>Hard-blocked by default</td><td>User must avoid cloud folders manually</td></tr>
+    <tr><td>Semantic PDF/Scan Renaming</td><td>YYYY-MM-DD_Vendor_DocType_Amount.pdf with dry-run</td><td>Not included</td></tr>
+    <tr><td>Background Footprint</td><td>Lightweight macOS launchd + Menu Bar only when configured</td><td>Menu app + background health/protection monitors</td></tr>
+    <tr><td>Pricing</td><td>$0 Local Free forever · $29/yr or $49 lifetime</td><td>~$39.95–$47.40/yr or ~$119.95 one-time</td></tr>
+  </tbody>
+</table></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap guarantees-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+        <div class="card">
+          <h3>Choose Declutter Pro if…</h3>
+          <p>Your clutter lives in <code>~/Downloads</code>, <code>~/Desktop</code>, and unscanned PDFs like <code>IMG_4021.pdf</code>, and you want zero permanent deletes, Protected Vault safety, exact SHA-256 deduplication, and 1-click undo.</p>
+        </div>
+        <div class="card">
+          <h3>Choose CleanMyMac if…</h3>
+          <p>You specifically want Xcode/browser system cache purging, a GUI app uninstaller, and real-time malware scanning across macOS.</p>
+        </div>
+      </div>
+    </section>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-flex">
+      <div>
+        <strong>Declutter 2.0.0</strong> · Open-source macOS 14+ file organizer &amp; semantic document renamer.
+        Zero permanent deletes · MIT License.
+      </div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/vs-hazel">Declutter Pro vs Hazel</a>
+        <a href="/vs-cleanmymac">Declutter Pro vs CleanMyMac</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+  
+</body>
+</html>

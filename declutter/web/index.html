@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="declutter-token" content="__DECLUTTER_TOKEN__" />
+  <title>Declutter Pro — Calm macOS File Organizer</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">Declutter Pro</div>
+          <div class="brand-sub">macOS File Hygiene</div>
+        </div>
+      </div>
+
+      <nav class="nav" role="tablist">
+        <button class="nav-item active" data-tab="triage">
+          <span class="nav-label">Triage &amp; Plan</span>
+          <span class="pill" id="badge-triage">—</span>
+        </button>
+        <button class="nav-item" data-tab="rename">
+          <span class="nav-label">Smart Rename</span>
+          <span class="pill" id="badge-rename">10 free</span>
+        </button>
+        <button class="nav-item" data-tab="wins">
+          <span class="nav-label">Duplicates &amp; Big Wins</span>
+          <span class="pill warn" id="badge-wins">—</span>
+        </button>
+        <button class="nav-item" data-tab="rules">
+          <span class="nav-label">Rules Studio</span>
+          <span class="pill" id="badge-rules">—</span>
+        </button>
+        <button class="nav-item" data-tab="automation">
+          <span class="nav-label">Folders &amp; Automation</span>
+          <span class="pill" id="badge-auto">OFF</span>
+        </button>
+        <button class="nav-item" data-tab="history">
+          <span class="nav-label">History &amp; Undo</span>
+          <span class="pill" id="badge-history">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="license-card" id="btn-open-license" type="button">
+          <div class="license-row">
+            <span class="license-title">License</span>
+            <span class="pill" id="license-tier-pill">Free</span>
+          </div>
+          <div class="license-sub" id="license-quota-sub">Core unlimited · 10 free renames</div>
+        </button>
+        <div class="safety-card">
+          <div class="safety-title">Safety Guarantees</div>
+          <ul>
+            <li>Never permanently deletes (macOS Trash only)</li>
+            <li>Protected Vault blocks auto-trash</li>
+            <li>OneDrive &amp; CloudStorage blocked</li>
+            <li>1-click transactional Undo</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Triage &amp; Plan</h1>
+          <p class="subtitle" id="scan-status">Ready to scan Downloads &amp; Desktop (read-only preview)</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn ghost" id="btn-undo-quick" title="Undo the most recent run">
+            ↩ Undo Last
+          </button>
+          <button class="btn secondary" id="btn-rescan">
+            ↻ Scan Now
+          </button>
+          <button class="btn primary" id="btn-apply-selected" disabled>
+            Apply Selected (<span id="selected-count">0</span>)
+          </button>
+        </div>
+      </header>
+
+      <!-- Warnings Banner -->
+      <div id="warnings-banner" class="banner warning hidden"></div>
+      <div id="toast" class="toast hidden"></div>
+
+      <!-- TAB 1: TRIAGE & PLAN -->
+      <section class="tab-panel active" id="tab-triage">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Scanned Items</div>
+            <div class="kpi-value" id="kpi-total">—</div>
+            <div class="kpi-sub" id="kpi-total-size">—</div>
+          </div>
+          <div class="kpi-card accent-danger">
+            <div class="kpi-label">Reclaimable (Trash)</div>
+            <div class="kpi-value" id="kpi-trash-size">—</div>
+            <div class="kpi-sub" id="kpi-trash-count">— items</div>
+          </div>
+          <div class="kpi-card accent-info">
+            <div class="kpi-label">Ready to Classify</div>
+            <div class="kpi-value" id="kpi-move-count">—</div>
+            <div class="kpi-sub" id="kpi-move-size">—</div>
+          </div>
+          <div class="kpi-card accent-shield">
+            <div class="kpi-label">Protected Vault</div>
+            <div class="kpi-value" id="kpi-protected-count">—</div>
+            <div class="kpi-sub">Shielded from auto-trash</div>
+          </div>
+        </div>
+
+        <!-- Category Chips -->
+        <div class="category-strip" id="category-strip"></div>
+
+        <!-- Filters Toolbar -->
+        <div class="toolbar">
+          <div class="filter-group">
+            <input type="search" id="search-input" placeholder="Filter by filename, rule, or destination..." />
+            <select id="filter-folder">
+              <option value="all">All Folders</option>
+            </select>
+            <select id="filter-action">
+              <option value="all">All Actions</option>
+              <option value="actionable" selected>Actionable (Move + Trash)</option>
+              <option value="trash">Trash Only</option>
+              <option value="move">Move / Classify Only</option>
+              <option value="review">Needs Review</option>
+              <option value="keep">Keep / Pinned</option>
+            </select>
+            <select id="sort-by">
+              <option value="size_desc">Largest First</option>
+              <option value="action">By Action</option>
+              <option value="age_desc">Oldest First</option>
+              <option value="name_asc">Name A–Z</option>
+            </select>
+          </div>
+          <div class="bulk-group">
+            <button class="btn small ghost" id="btn-select-safe">Select Safe Auto</button>
+            <button class="btn small ghost" id="btn-select-trash">Select Trash</button>
+            <button class="btn small ghost" id="btn-select-none">Clear</button>
+            <button class="btn small secondary" id="btn-dry-run">Simulate (Dry Run)</button>
+          </div>
+        </div>
+
+        <!-- Plan Table -->
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="col-check"><input type="checkbox" id="check-all" /></th>
+                <th>File / Folder</th>
+                <th>Action</th>
+                <th>Category &amp; Destination</th>
+                <th>Size</th>
+                <th>Age</th>
+                <th class="col-ops">Tools</th>
+              </tr>
+            </thead>
+            <tbody id="items-tbody">
+              <tr><td colspan="7" class="empty-cell">Scanning your folders...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 1B: SMART RENAME & AUTO-FILE -->
+      <section class="tab-panel" id="tab-rename">
+        <div class="panel-card" style="margin-bottom: 16px;">
+          <div class="panel-head">
+            <div>
+              <h2>Smart Rename &amp; Auto-File</h2>
+              <p>Turns messy scans and screenshots (<code>IMG_4021.pdf</code>, <code>Scan001.pdf</code>) into <code>YYYY-MM-DD_Vendor_DocType_Amount.pdf</code> with dry-run preview and 1-click Undo. Protected Vault files are never read or uploaded.</p>
+            </div>
+            <span class="pill" id="sr-key-pill">Key: Local Fallback</span>
+          </div>
+
+          <div class="sr-controls-grid">
+            <label class="field">
+              <span>Inspection Engine</span>
+              <select id="sr-provider">
+                <option value="auto">Auto (Claude Vision/PDF when key present, else local text)</option>
+                <option value="anthropic">Claude Vision / PDF (User Anthropic API Key)</option>
+                <option value="local">Local Text &amp; Metadata Preview (Zero Network)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Anthropic API Key (saved in macOS Keychain)</span>
+              <div class="tester-row">
+                <input type="password" id="sr-api-key" placeholder="sk-ant-..." autocomplete="off" />
+                <button class="btn small secondary" id="btn-sr-save-key" type="button">Save</button>
+                <button class="btn small ghost" id="btn-sr-clear-key" type="button">Clear</button>
+              </div>
+            </label>
+          </div>
+
+          <div class="toolbar" style="margin-top: 12px; margin-bottom: 0;">
+            <div class="filter-group">
+              <label class="toggle-row">
+                <input type="checkbox" id="sr-auto-file" checked />
+                <span>Auto-file into semantic category subfolders (e.g. <code>Finance &amp; Receipts/2026</code>)</span>
+              </label>
+            </div>
+            <div class="bulk-group">
+              <button class="btn secondary" id="btn-sr-preview" type="button">Preview Messy Files</button>
+              <button class="btn ghost" id="btn-sr-dry-run" type="button" disabled>Simulate Dry Run</button>
+              <button class="btn primary" id="btn-sr-apply" type="button" disabled>Apply Renames (<span id="sr-selected-count">0</span>)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="col-check"><input type="checkbox" id="sr-check-all" /></th>
+                <th>Original File</th>
+                <th>Proposed Semantic Filename (Editable)</th>
+                <th>Destination &amp; Category</th>
+                <th>Engine</th>
+                <th class="col-ops">Tools</th>
+              </tr>
+            </thead>
+            <tbody id="sr-tbody">
+              <tr><td colspan="6" class="empty-cell">Click <strong>Preview Messy Files</strong> to scan Downloads &amp; Desktop for unnamed scans, PDFs, and screenshots.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="sr-blocked-wrap" class="panel-card hidden" style="margin-top: 14px;">
+          <div class="panel-head" style="margin-bottom: 8px;">
+            <div>
+              <h2>Skipped by Safety Guard</h2>
+              <p>Protected Vault files and restricted paths are never read or sent to external APIs.</p>
+            </div>
+          </div>
+          <div id="sr-blocked-list" class="card-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: DUPLICATES & BIG WINS -->
+      <section class="tab-panel" id="tab-wins">
+        <div class="split-grid">
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2>Exact SHA-256 Duplicates</h2>
+                <p>Byte-identical copies detected via content hash. Non-identical (1) files are never flagged.</p>
+              </div>
+              <span class="pill warn" id="dup-summary">0 groups</span>
+            </div>
+            <div id="dup-list" class="card-list"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2>Superseded Version Chains</h2>
+                <p>Advisory only — older versions of versioned decks &amp; packages (never auto-trashed).</p>
+              </div>
+              <span class="pill" id="version-summary">0 families</span>
+            </div>
+            <div id="version-list" class="card-list"></div>
+          </div>
+        </div>
+
+        <div class="panel-card" style="margin-top: 16px;">
+          <div class="panel-head">
+            <div>
+              <h2>Largest Reclaimable Space Winners</h2>
+              <p>Installers, extracted archives, and junk taking up the most disk space.</p>
+            </div>
+          </div>
+          <div id="big-wins-list" class="card-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: RULES STUDIO -->
+      <section class="tab-panel" id="tab-rules">
+        <div class="panel-card" style="margin-bottom: 16px;">
+          <div class="panel-head">
+            <div>
+              <h2>Live Rule Tester</h2>
+              <p>Test any filename or full path to see exactly which rule matches and why.</p>
+            </div>
+          </div>
+          <div class="tester-row">
+            <input type="text" id="tester-input" placeholder="~/Downloads/Q4_Board_Deck_v5.4.pptx" />
+            <button class="btn secondary" id="btn-test-rule">Explain</button>
+          </div>
+          <div id="tester-output" class="tester-output hidden"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2>Classification &amp; Cleanup Rules</h2>
+              <p>Evaluated in priority order (lower priority number runs first). All changes persist immediately.</p>
+            </div>
+            <div class="panel-actions">
+              <button class="btn small ghost" id="btn-reset-rules">Reset Built-ins</button>
+              <button class="btn small primary" id="btn-add-rule">+ New Rule</button>
+            </div>
+          </div>
+          <div id="rules-list" class="rules-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: FOLDERS & AUTOMATION -->
+      <section class="tab-panel" id="tab-automation">
+        <div class="split-grid">
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2>Watched Folders</h2>
+                <p>Folders monitored by Declutter. OneDrive &amp; CloudStorage paths are permanently blocked.</p>
+              </div>
+              <button class="btn small primary" id="btn-add-folder">+ Add Folder</button>
+            </div>
+            <div id="folders-list" class="card-list"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2>Background Automation (macOS launchd)</h2>
+                <p>Run Declutter automatically on a schedule or when files arrive.</p>
+              </div>
+              <span class="pill" id="daemon-pill">Stopped</span>
+            </div>
+            <div class="form-stack">
+              <label class="field">
+                <span>Automation Mode</span>
+                <select id="auto-mode">
+                  <option value="manual">Manual Only (Off)</option>
+                  <option value="dry_run">Scheduled Dry-Run + Notification (Safest)</option>
+                  <option value="safe_auto">Safe Auto-Tidy (Only Auto-Apply Rules, Never Protected)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Schedule Interval (minutes)</span>
+                <input type="number" id="auto-interval" min="5" max="1440" value="60" />
+              </label>
+              <label class="field">
+                <span>New-File Cooldown (seconds before touching fresh downloads)</span>
+                <input type="number" id="auto-cooldown" min="10" max="3600" value="120" />
+              </label>
+              <label class="toggle-row">
+                <input type="checkbox" id="auto-watch" />
+                <span>Trigger automatically via macOS WatchPaths when files arrive</span>
+              </label>
+              <label class="toggle-row">
+                <input type="checkbox" id="auto-notify" />
+                <span>Show macOS notification after runs</span>
+              </label>
+              <label class="toggle-row">
+                <input type="checkbox" id="auto-tags" />
+                <span>Apply macOS Finder color tags to classified files</span>
+              </label>
+              <div class="btn-row">
+                <button class="btn primary" id="btn-save-automation">Save &amp; Apply Schedule</button>
+                <button class="btn ghost" id="btn-stop-daemon">Disable Background Agent</button>
+              </div>
+              <div class="muted-note" id="daemon-detail"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card" style="margin-top: 16px;">
+          <div class="panel-head">
+            <div>
+              <h2>macOS Screenshot Destination Helper</h2>
+              <p>Stop macOS from dropping new screenshots onto your Desktop in the first place.</p>
+            </div>
+          </div>
+          <div class="tester-row">
+            <input type="text" id="screenshot-path" placeholder="~/Pictures/Screenshots" />
+            <button class="btn secondary" id="btn-set-screenshots">Update macOS Screenshot Folder</button>
+          </div>
+          <div class="muted-note" id="screenshot-current"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: HISTORY & UNDO -->
+      <section class="tab-panel" id="tab-history">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2>Execution History &amp; Transactional Undo</h2>
+              <p>Every move and Trash operation is journaled in SQLite. Undo any run or individual file with one click.</p>
+            </div>
+            <button class="btn small secondary" id="btn-refresh-history">↻ Refresh</button>
+          </div>
+          <div id="history-list" class="card-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal for Rule Editor / Folder Editor / Explain -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modal-title">Edit</h3>
+        <button class="icon-btn" id="modal-close">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-foot" id="modal-foot"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

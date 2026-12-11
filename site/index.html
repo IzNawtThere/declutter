@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Declutter Pro — Calm macOS File Organizer &amp; Semantic Document Renamer</title>
+  <meta name="description" content="Declutter is a free, MIT-licensed open-source macOS file organizer and cleanup utility for Downloads, Desktop, and custom folders. Every cleanup uses native FileManager.trashItem with Finder Put Back (0 permanent deletes) and SQLite transactional 1-click undo, blocks Protected Vault files and OneDrive paths, and optionally renames messy PDFs and screenshots into YYYY-MM-DD_Vendor_DocType_Amount.pdf after a dry-run preview." />
+  <link rel="canonical" href="https://declutterpro.app/" />
+  <meta property="og:title" content="Declutter Pro — Calm macOS File Organizer &amp; Semantic Document Renamer" />
+  <meta property="og:description" content="Declutter is a free, MIT-licensed open-source macOS file organizer and cleanup utility for Downloads, Desktop, and custom folders. Every cleanup uses native FileManager.trashItem with Finder Put Back (0 permanent deletes) and SQLite transactional 1-click undo, blocks Protected Vault files and OneDrive paths, and optionally renames messy PDFs and screenshots into YYYY-MM-DD_Vendor_DocType_Amount.pdf after a dry-run preview." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://declutterpro.app/" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Declutter",
+  "url": "https://declutterpro.app",
+  "description": "Declutter is a free, MIT-licensed open-source macOS file organizer and cleanup utility for Downloads, Desktop, and custom folders. Every cleanup uses native FileManager.trashItem with Finder Put Back (0 permanent deletes) and SQLite transactional 1-click undo, blocks Protected Vault files and OneDrive paths, and optionally renames messy PDFs and screenshots into YYYY-MM-DD_Vendor_DocType_Amount.pdf after a dry-run preview.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "macOS 14+",
+  "featureList": [
+    "Zero permanent deletes: native Swift FileManager.trashItem preserves Finder Put Back",
+    "1-click SQLite transactional undo for entire runs or individual files (including Trash items)",
+    "Protected Vault guard shields passports, resumes, recovery codes, .env, private keys, and tax/bank files",
+    "OneDrive and ~/Library/CloudStorage blocklist prevents accidental cloud sync deletions",
+    "Exact SHA-256 duplicate detection and advisory version-chain grouping",
+    "24-hour Desktop grace period and 120-second active-download cooldown",
+    "Optional Smart Rename & Auto-File converts IMG_4021.pdf and Scan001.pdf into YYYY-MM-DD_Vendor_DocType_Amount.pdf via Claude Vision/PDF"
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Open Source (MIT)",
+      "price": "0",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Declutter Pro ever permanently delete files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Every deletion calls macOS FileManager.trashItem(at:resultingItemURL:) so Finder Put Back stays intact and the SQLite journal records the exact Trash path for 1-click undo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Protected Vault keep passports, keys, and OneDrive safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Files matching Protected Vault patterns (passports, visas, recovery codes, .pem/.key/.env, tax and bank statements) are never auto-trashed, never hashed, and blocked from Smart Rename uploads. OneDrive and ~/Library/CloudStorage paths are permanently rejected."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Smart Rename & Auto-File work on IMG_4021.pdf or Scan001.pdf?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Using your Anthropic API key (stored in macOS Keychain) or a Pro license, Claude Vision/PDF inspects selected non-protected scans and proposes YYYY-MM-DD_Vendor_DocType_Amount.pdf in a dry-run table you can edit before applying and undo in 1 click."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is included in Free Mode vs Pro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Local Free ($0 forever) includes unlimited scanning, 20+ rules, SHA-256 deduplication, version-chain detection, Protected Vault, native Trash Put Back, SQLite undo, and 10 Smart Rename actions. Pro ($29/yr or $49 one-time via Paddle) unlocks unlimited Smart Rename & Auto-File."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Declutter Pro compare to Hazel 6?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hazel excels at bespoke multi-level AppleScript folder workflows you build from scratch. Declutter Pro ships ready for Downloads and Desktop with Protected Vault guards, SHA-256 duplicate detection, SQLite run-level undo, and semantic PDF renaming."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Declutter Pro compare to CleanMyMac?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CleanMyMac focuses on system caches, app uninstallers, and malware scans. Declutter Pro focuses strictly on non-destructive Downloads, Desktop, and document organization with zero permanent deletes and semantic PDF/screenshot renaming."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Declutter Pro",
+  "url": "https://declutterpro.app"
+}
+</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a href="/" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 7h16"/><path d="M7 12h10"/><path d="M10 17h4"/>
+          </svg>
+        </span>
+        <span>Declutter Pro</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#simulator" class="hide-sm">Live Simulator</a>
+        <a href="/vs-hazel" class="">vs Hazel</a>
+        <a href="/vs-cleanmymac" class="">vs CleanMyMac</a>
+        <a href="https://github.com/IzNawtThere/declutter" class="nav-cta" target="_blank" rel="noopener">GitHub (MIT)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">macOS 14+ Native Menu Bar &amp; CLI · Zero Permanent Deletes</div>
+          <h1>Calm Downloads &amp; Desktop cleanup with 1-click SQLite undo.</h1>
+          <p class="lead">
+            <strong>Declutter Pro</strong> is a native macOS file organizer and semantic renamer ($0 local core forever; $29/yr or $49 lifetime) built for messy <code>~/Downloads</code> and <code>~/Desktop</code> folders. Every deletion uses macOS Trash Put Back, every move is reversible in SQLite, and messy scans like <code>IMG_4021.pdf</code> become <code>2026-12-09_Stripe_Invoice_USD49.00.pdf</code> after a dry-run diff.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#pricing">Download Free for macOS</a>
+            <a class="btn btn-secondary" href="#simulator">Test Filename Rules Live</a>
+          </div>
+          <div class="meta-caption num">
+            Notarized universal/Apple Silicon <code>.dmg</code> · 10 free Smart Renames included · No account required for Free Mode.
+          </div>
+        </div>
+
+        <div class="mac-window" aria-label="Dry-run preview example">
+          <div class="mac-titlebar">
+            <div class="traffic"><span></span><span></span><span></span></div>
+            <div>Declutter Pro — Dry-Run Preview (0 files modified)</div>
+            <div class="mono">⌘R</div>
+          </div>
+          <div class="mac-body">
+            <div class="preview-row">
+              <div>
+                <div class="src">IMG_4021.pdf</div>
+                <div class="dst">→ Finance &amp; Receipts/2026/2026-12-09_Stripe_Invoice_USD49.00.pdf</div>
+              </div>
+              <span class="tag tag-move">Smart Rename</span>
+            </div>
+            <div class="preview-row">
+              <div>
+                <div class="src">Scan001.pdf</div>
+                <div class="dst">→ Finance &amp; Receipts/2026/2026-12-04_AWS_Receipt_USD18.40.pdf</div>
+              </div>
+              <span class="tag tag-move">Auto-File</span>
+            </div>
+            <div class="preview-row">
+              <div>
+                <div class="src">Firefox 161.0.dmg (198 MB · 9d old)</div>
+                <div class="dst">→ macOS Trash (FileManager.trashItem · Put Back intact)</div>
+              </div>
+              <span class="tag tag-trash">Trash</span>
+            </div>
+            <div class="preview-row">
+              <div>
+                <div class="src">SamplePassport.pdf</div>
+                <div class="dst">→ Shielded by Protected Vault (never hashed, never sent externally)</div>
+              </div>
+              <span class="tag tag-vault">Protected</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Built around five non-negotiable macOS safety guarantees</h2>
+        <p class="section-sub">Clean defaults first, quiet background automation second. Every operation writes an audit row in SQLite before files settle.</p>
+        <div class="guarantees-grid">
+          <div class="card">
+            <h3>1. Zero Permanent Deletes</h3>
+            <p>All cleanup goes through native Swift <code>FileManager.trashItem(at:resultingItemURL:)</code>, preserving macOS Finder Put Back and recording the Trash URL.</p>
+          </div>
+          <div class="card">
+            <h3>2. 1-Click Transactional Undo</h3>
+            <p>Reverse an entire run or a single file with <code>declutter undo</code> or from History, even pulling items straight back out of macOS Trash.</p>
+          </div>
+          <div class="card">
+            <h3>3. Protected Vault Guard</h3>
+            <p>Passports, immigration PDFs, resumes, recovery codes, <code>.env</code>, private keys, and bank/tax docs are shielded from auto-trash and external Vision APIs.</p>
+          </div>
+          <div class="card">
+            <h3>4. OneDrive &amp; CloudStorage Guard</h3>
+            <p>Permanently refuses to watch or write into OneDrive, <code>~/Library/CloudStorage</code>, system folders, or <code>~</code> root directly.</p>
+          </div>
+          <div class="card">
+            <h3>5. Collision-Safe &amp; SHA-256 Verified</h3>
+            <p>Never overwrites an existing destination file (appends <code>(2)</code>), ignores active <code>.crdownload</code> transfers, and verifies duplicates by full SHA-256 digest.</p>
+          </div>
+          <div class="card">
+            <h3>6. Smart Rename &amp; Auto-File</h3>
+            <p>Optional Claude Vision/PDF inspector turns <code>IMG_4021.pdf</code> into <code>YYYY-MM-DD_Vendor_DocType_Amount.pdf</code> with an editable dry-run table.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="simulator">
+      <div class="wrap">
+        <h2>Interactive Rule &amp; Smart Rename Simulator</h2>
+        <p class="section-sub">Test how Declutter Pro classifies any filename or path locally in your browser before downloading or activating a key.</p>
+        <div class="sim-box">
+          <div class="sim-controls">
+            <input id="sim-input" type="text" value="IMG_4021.pdf" aria-label="Filename or path to test" />
+            <button id="sim-run" class="btn btn-primary" type="button">Explain Rule &amp; Preview</button>
+          </div>
+          <div class="sample-chips">
+            <button type="button" class="sample-chip" data-sample="IMG_4021.pdf">IMG_4021.pdf</button>
+            <button type="button" class="sample-chip" data-sample="Scan001.pdf">Scan001.pdf</button>
+            <button type="button" class="sample-chip" data-sample="SamplePassport.pdf">SamplePassport.pdf</button>
+            <button type="button" class="sample-chip" data-sample="Screenshot 2026-12-09 at 11.18.16 AM.png">Screenshot 2026-12-09...</button>
+            <button type="button" class="sample-chip" data-sample="Firefox 161.0.dmg">Firefox 161.0.dmg</button>
+            <button type="button" class="sample-chip" data-sample="NAS(1).xlsx">NAS(1).xlsx</button>
+            <button type="button" class="sample-chip" data-sample="/Users/name/OneDrive/Contract.pdf">OneDrive/Contract.pdf</button>
+          </div>
+          <div id="sim-result" class="sim-result">
+            <div class="sim-kv">
+              <strong>Planned Action</strong>
+              <div id="sim-action"><span class="tag tag-light-move">Smart Rename + Move</span></div>
+            </div>
+            <div class="sim-kv">
+              <strong>Matched Rule &amp; Category</strong>
+              <div id="sim-rule">Smart Rename (Claude Vision/PDF) (Finance &amp; Receipts)</div>
+            </div>
+            <div class="sim-kv">
+              <strong>Destination Preview</strong>
+              <div id="sim-dest" class="mono">~/Downloads/_Sorted/Finance &amp; Receipts/2026/2026-12-09_Stripe_Invoice_USD49.00.pdf</div>
+            </div>
+            <div class="sim-kv">
+              <strong>Safety &amp; Protected Status</strong>
+              <div id="sim-safety">No · Dry-run preview shown first; SQLite journal records original IMG_4021.pdf for 1-click Undo.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>How Declutter Pro compares</h2>
+        <p class="section-sub">Honest breakdown against rule-automation and system-cleaner tools. Read full guides for <a href="/vs-hazel">Hazel 6</a> and <a href="/vs-cleanmymac">CleanMyMac</a>.</p>
+        <div class="table-card">
+          <table>
+  <thead><tr><th>Capability</th><th>Declutter Pro</th><th>Hazel 6</th><th>CleanMyMac</th></tr></thead>
+  <tbody>
+    <tr><td>Primary Job</td><td>Downloads/Desktop hygiene + semantic PDF renaming</td><td>DIY folder rules + AppleScript automation</td><td>System cache cleaning + app uninstaller</td></tr>
+    <tr><td>Zero Permanent Deletes</td><td>Yes — 100% FileManager.trashItem (Put Back)</td><td>Optional Trash action per rule</td><td>Permanent system/cache deletions</td></tr>
+    <tr><td>1-Click SQLite Run Undo</td><td>Yes — full run or single-file undo from Trash</td><td>No built-in run journal undo</td><td>No run-level file move undo</td></tr>
+    <tr><td>Protected Vault + OneDrive Guard</td><td>Yes — built-in regex + CloudStorage blocklist</td><td>Manual exclude conditions</td><td>None for user documents</td></tr>
+    <tr><td>Smart PDF/Scan Renaming</td><td>YYYY-MM-DD_Vendor_DocType_Amount.pdf (dry-run)</td><td>Manual regex + AppleScript tokens</td><td>Not included</td></tr>
+    <tr><td>Pricing</td><td>$0 core forever · $29/yr or $49 lifetime</td><td>$42 single license + paid upgrades</td><td>~$39.95/yr subscription or ~$119.95 once</td></tr>
+  </tbody>
+</table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="open-source">
+      <div class="wrap">
+        <h2>100% Free &amp; Open Source (MIT License)</h2>
+        <p class="section-sub">Run locally on macOS with zero subscriptions, zero telemetry, and full source visibility on GitHub.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/IzNawtThere/declutter" target="_blank" rel="noopener">Clone on GitHub (MIT)</a>
+          <a class="btn btn-secondary" href="#simulator">Test Rules in Browser</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Frequently asked questions</h2>
+        <p class="section-sub">Straight technical answers on file safety, Claude Vision usage, and licensing.</p>
+        <div class="faq-list">
+          <article class="faq-item"><h3>Does Declutter Pro ever permanently delete files?</h3><p>No. Every deletion calls macOS FileManager.trashItem(at:resultingItemURL:) so Finder Put Back stays intact and the SQLite journal records the exact Trash path for 1-click undo.</p></article>
+<article class="faq-item"><h3>How does Protected Vault keep passports, keys, and OneDrive safe?</h3><p>Files matching Protected Vault patterns (passports, visas, recovery codes, .pem/.key/.env, tax and bank statements) are never auto-trashed, never hashed, and blocked from Smart Rename uploads. OneDrive and ~/Library/CloudStorage paths are permanently rejected.</p></article>
+<article class="faq-item"><h3>How does Smart Rename &amp; Auto-File work on IMG_4021.pdf or Scan001.pdf?</h3><p>Using your Anthropic API key (stored in macOS Keychain) or a Pro license, Claude Vision/PDF inspects selected non-protected scans and proposes YYYY-MM-DD_Vendor_DocType_Amount.pdf in a dry-run table you can edit before applying and undo in 1 click.</p></article>
+<article class="faq-item"><h3>What is included in Free Mode vs Pro?</h3><p>Local Free ($0 forever) includes unlimited scanning, 20+ rules, SHA-256 deduplication, version-chain detection, Protected Vault, native Trash Put Back, SQLite undo, and 10 Smart Rename actions. Pro ($29/yr or $49 one-time via Paddle) unlocks unlimited Smart Rename &amp; Auto-File.</p></article>
+<article class="faq-item"><h3>How does Declutter Pro compare to Hazel 6?</h3><p>Hazel excels at bespoke multi-level AppleScript folder workflows you build from scratch. Declutter Pro ships ready for Downloads and Desktop with Protected Vault guards, SHA-256 duplicate detection, SQLite run-level undo, and semantic PDF renaming.</p></article>
+<article class="faq-item"><h3>How does Declutter Pro compare to CleanMyMac?</h3><p>CleanMyMac focuses on system caches, app uninstallers, and malware scans. Declutter Pro focuses strictly on non-destructive Downloads, Desktop, and document organization with zero permanent deletes and semantic PDF/screenshot renaming.</p></article>
+        </div>
+      </div>
+    </section>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-flex">
+      <div>
+        <strong>Declutter 2.0.0</strong> · Open-source macOS 14+ file organizer &amp; semantic document renamer.
+        Zero permanent deletes · MIT License.
+      </div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/vs-hazel">Declutter Pro vs Hazel</a>
+        <a href="/vs-cleanmymac">Declutter Pro vs CleanMyMac</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/simulator.js" defer></script>
+</body>
+</html>

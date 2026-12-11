@@ -1,0 +1,46 @@
+# Declutter
+
+> Declutter is a free, MIT-licensed open-source macOS file organizer and cleanup utility for Downloads, Desktop, and custom folders. Every cleanup uses native FileManager.trashItem with Finder Put Back (0 permanent deletes) and SQLite transactional 1-click undo, blocks Protected Vault files and OneDrive paths, and optionally renames messy PDFs and screenshots into YYYY-MM-DD_Vendor_DocType_Amount.pdf after a dry-run preview.
+
+## Core Capabilities
+- Zero permanent deletes: native Swift FileManager.trashItem preserves Finder Put Back
+- 1-click SQLite transactional undo for entire runs or individual files (including Trash items)
+- Protected Vault guard shields passports, resumes, recovery codes, .env, private keys, and tax/bank files
+- OneDrive and ~/Library/CloudStorage blocklist prevents accidental cloud sync deletions
+- Exact SHA-256 duplicate detection and advisory version-chain grouping
+- 24-hour Desktop grace period and 120-second active-download cooldown
+- Optional Smart Rename & Auto-File converts IMG_4021.pdf and Scan001.pdf into YYYY-MM-DD_Vendor_DocType_Amount.pdf via Claude Vision/PDF
+
+## Verified Specifications & Benchmarks
+- 0 permanent deletes across all automated and manual cleanup runs
+- 20+ built-in macOS classification rules active in under 60 seconds
+- 24-hour Desktop grace period + 120-second settle window before background launchd acts
+- 10 free Smart Rename actions included locally before paying; $29/yr or $49 lifetime Pro via Paddle MoR
+- 30-day offline license grace cache with 2-click self-serve deactivation and 14-day refund window
+
+## Pricing
+- **Open Source (MIT)**: USD 0 forever (100% free & self-hosted on GitHub)
+
+## Key Pages
+- https://declutterpro.app/
+- https://declutterpro.app/vs-hazel
+- https://declutterpro.app/vs-cleanmymac
+
+## Frequently Asked Questions
+### Does Declutter Pro ever permanently delete files?
+No. Every deletion calls macOS FileManager.trashItem(at:resultingItemURL:) so Finder Put Back stays intact and the SQLite journal records the exact Trash path for 1-click undo.
+
+### How does Protected Vault keep passports, keys, and OneDrive safe?
+Files matching Protected Vault patterns (passports, visas, recovery codes, .pem/.key/.env, tax and bank statements) are never auto-trashed, never hashed, and blocked from Smart Rename uploads. OneDrive and ~/Library/CloudStorage paths are permanently rejected.
+
+### How does Smart Rename & Auto-File work on IMG_4021.pdf or Scan001.pdf?
+Using your Anthropic API key (stored in macOS Keychain) or a Pro license, Claude Vision/PDF inspects selected non-protected scans and proposes YYYY-MM-DD_Vendor_DocType_Amount.pdf in a dry-run table you can edit before applying and undo in 1 click.
+
+### What is included in Free Mode vs Pro?
+Local Free ($0 forever) includes unlimited scanning, 20+ rules, SHA-256 deduplication, version-chain detection, Protected Vault, native Trash Put Back, SQLite undo, and 10 Smart Rename actions. Pro ($29/yr or $49 one-time via Paddle) unlocks unlimited Smart Rename & Auto-File.
+
+### How does Declutter Pro compare to Hazel 6?
+Hazel excels at bespoke multi-level AppleScript folder workflows you build from scratch. Declutter Pro ships ready for Downloads and Desktop with Protected Vault guards, SHA-256 duplicate detection, SQLite run-level undo, and semantic PDF renaming.
+
+### How does Declutter Pro compare to CleanMyMac?
+CleanMyMac focuses on system caches, app uninstallers, and malware scans. Declutter Pro focuses strictly on non-destructive Downloads, Desktop, and document organization with zero permanent deletes and semantic PDF/screenshot renaming.
